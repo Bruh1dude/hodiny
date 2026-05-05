@@ -20,9 +20,9 @@ for i in range(1, 13):
     y = s2 + 170 * math.sin(math.radians(i * 30 - 90))
     canvas.create_text(x, y, font='Times 15 italic bold', text=i)
 
-r_hodina = canvas.create_line(s1, s2, s1, s2, width=hrubka_h, fill='black')
-r_minuta = canvas.create_line(s1, s2, s1, s2, width=hrubka_h, fill='black')
-r_sekunda = canvas.create_line(s1, s2, s1, s2, width=hrubka_s, fill='red')
+r_hod = canvas.create_line(s1, s2, s1, s2, width=hrubka_h, fill='black')
+r_min = canvas.create_line(s1, s2, s1, s2, width=hrubka_h, fill='black')
+r_sek = canvas.create_line(s1, s2, s1, s2, width=hrubka_s, fill='red')
 
 def draw(): 
     cas = dt.datetime.now()
@@ -31,9 +31,9 @@ def draw():
     u_min = math.radians(cas.minute * 6 - 90)
     u_hod = math.radians(cas.hour * 30 + cas.minute * 0.5 - 90)
 
-    canvas.coords(r_sekunda, s1, s2, s1 + dlha_ruc * math.cos(u_sek), s2 + dlha_ruc * math.sin(u_sek))
-    canvas.coords(r_minuta, s1, s2, s1 + dlha_ruc * math.cos(u_min), s2 + dlha_ruc * math.sin(u_min))
-    canvas.coords(r_hodina, s1, s2, s1 + kratka_ruc * math.cos(u_hod), s2 + kratka_ruc * math.sin(u_hod))
+    canvas.coords(r_sek, s1, s2, s1 + dlha_ruc * math.cos(u_sek), s2 + dlha_ruc * math.sin(u_sek))
+    canvas.coords(r_min, s1, s2, s1 + dlha_ruc * math.cos(u_min), s2 + dlha_ruc * math.sin(u_min))
+    canvas.coords(r_hod, s1, s2, s1 + kratka_ruc * math.cos(u_hod), s2 + kratka_ruc * math.sin(u_hod))
 
     canvas.after(1000, draw)
 
